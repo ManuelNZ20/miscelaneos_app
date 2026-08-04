@@ -58,6 +58,12 @@ class PermissionsNotifier extends StateNotifier<PermissionsState> {
     _checkPermissionState(status);
   }
 
+  Future<void> requestLocationAccess() async {
+    final status = await Permission.location.request();
+    state = state.copyWith(location: status);
+    _checkPermissionState(status);
+  }
+
   // sensores
   Future<void> requestSensors() async {
     final status = await Permission.sensors.request();

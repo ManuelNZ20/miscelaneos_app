@@ -16,5 +16,35 @@ final router = GoRouter(
         return PermissionsScreen();
       },
     ),
+    GoRoute(
+      path: '/gyroscope',
+      builder: (context, state) {
+        return GyroscopeScreen();
+      },
+    ),
+    GoRoute(
+      path: '/accelerometer',
+      builder: (context, state) {
+        return AccelerometerScreen();
+      },
+    ),
+    GoRoute(
+      path: '/magnetometer',
+      builder: (context, state) {
+        return MagnetometerScreen();
+      },
+    ),
+    GoRoute(
+      path: '/gyroscope-ball',
+      builder: (context, state) {
+        return GyroscopeBallScreen();
+      },
+    ),
+    GoRoute(
+      path: '/compass',
+      builder: (context, state) {
+        return CompassScreen();
+      },
+    ),
   ],
 );

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:miscelaneos_app/presentation/widgets/widgets.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -7,14 +8,22 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Miscelaneos'),
-        actions: [
-          IconButton(
-            onPressed: () => context.push('/permissions'),
-            icon: Icon(Icons.settings_rounded),
-          ),
-        ],
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: CustomScrollView(
+          slivers: [
+            SliverAppBar(
+              title: Text('Miscelaneos'),
+              actions: [
+                IconButton(
+                  onPressed: () => context.push('/permissions'),
+                  icon: Icon(Icons.settings_rounded),
+                ),
+              ],
+            ),
+            MainMenu(),
+          ],
+        ),
       ),
     );
   }
